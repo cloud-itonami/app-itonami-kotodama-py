@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kotodama-py-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKotodamaPy",
+  "ontologySha256": "1b19ae77e9a3497120ca09bfca85ad47fdea3578af75d9f4ce8dda7848cc7ea5",
+  "ontologyMetadataSha256": "6f5af9e6a94cf155121243374e35f9ac2244723b7377bfdc189977ebcbb6e6eb",
+  "sdkTreeSha256": "bd34759023ed1bd6214c49f71e91dcd86f58ecbf1033b99c17e61a728c59118c",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "50ee6072b410bd63049245ae9938833e1af582b534ac5ce845f2bc4058b97a5c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "8ebb7e2bfdec35ff13ba4e257bebecec37402dfadf16831cff4aabdbf6d76a69"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "41f40a5f9bfebbfcf8d295dab10c3d47dc3724536ad3bf0e8de9842060737dac"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateSform.ts",
+      "sha256": "ac93f388913d041026e89276d2aed84b7012b3974193c0e95e3bef82397a86a4"
+    },
+    {
+      "path": "sdk/ontology/actions/promoteWorkerToActive.ts",
+      "sha256": "bc610594a99b6f40e0371290ec6bf6749cebfb49e62ca50a27e1d8970eb2037d"
+    },
+    {
+      "path": "sdk/ontology/actions/refreshMaterializedView.ts",
+      "sha256": "07077bdac5d6ce1df4673250649d9eed7f0e83ad84c22ee3c56784c8941eeb62"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveMigrationNote.ts",
+      "sha256": "cbdeee0de523cc6ee19a1010e096b57327b0990d08811e6df5777e65c1a7d11d"
+    },
+    {
+      "path": "sdk/ontology/actions/rollbackAlembicMigration.ts",
+      "sha256": "41e4ac9a8fc9178fce9c1116df088a8c6bc8b0dbab9fc592bacb19d2e208e87b"
+    },
+    {
+      "path": "sdk/ontology/actions/runSqlmeshAudit.ts",
+      "sha256": "15f65246cf4b1afedaafc6c66c609baf2fe71a5a4f5d4a843d9593190af338b6"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "169931a961ff3a8abd0d010affef568a3e44c33397c9963a04a8a15836fb2122"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "836df04e73ee01c6225568eb4c070a0368017489b9dd073df67e831531caf66d"
+    },
+    {
+      "path": "sdk/ontology/objects/AlembicMigration.ts",
+      "sha256": "888015b76a5fd1f289c307c9fd327ad40fa887b1e5501c2c96a49b8f98c07758"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaSform.ts",
+      "sha256": "138638a035af91fa043b93d28dce43adec4c4d18f18b4ea28faa356d9b6eb0d3"
+    },
+    {
+      "path": "sdk/ontology/objects/KotodamaWorker.ts",
+      "sha256": "9078d6dedb04bd8dc6bf3b0fbb50e62a40a198f3c5cb34ef4bca28d6f2034c7d"
+    },
+    {
+      "path": "sdk/ontology/objects/MaterializedView.ts",
+      "sha256": "b8d449c984432caefd3756b0f3ed1b19730f707d9dd209e36f5e11ee66c5568d"
+    },
+    {
+      "path": "sdk/ontology/objects/PymagatamaMigrationNote.ts",
+      "sha256": "d1811c9d46d43d957f9fc4226dd323ff5f5a40cd7577bc852b7d4b7cd8260c89"
+    },
+    {
+      "path": "sdk/ontology/objects/SqlMeshAuditModel.ts",
+      "sha256": "bfbd4a7a53506247e468928b61ebac4a47b5e9a1a12ab224b978c9a03e3c1255"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
