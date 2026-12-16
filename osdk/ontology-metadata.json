@@ -2,7 +2,7 @@
   "actionTypes": {
     "deactivate-sform": {
       "apiName": "deactivate-sform",
-      "description": "Sets isActive to false on a KotobaSForm, halting governance enforcement for associated workers.",
+      "description": "Deactivate a Kotoba S-form, setting isActive to false and recording the deactivation timestamp.",
       "displayName": "Deactivate S-Form",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -20,12 +38,12 @@
           "required": true,
           "typeClasses": []
         },
-        "createdTimestamp": {
+        "deactivatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CreatedTimestamp",
+          "displayName": "DeactivatedAt",
           "required": false,
           "typeClasses": []
         },
@@ -124,7 +142,7 @@
           },
           "description": "",
           "displayName": "InvariantCount",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "isActive": {
@@ -133,6 +151,24 @@
           },
           "description": "",
           "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -153,15 +189,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "viewEdnPath": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ViewEdnPath",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.deactivate-sform",
@@ -169,7 +196,7 @@
     },
     "promote-worker-to-active": {
       "apiName": "promote-worker-to-active",
-      "description": "Sets a KotodamaWorker's status to 'active' and marks it as healthy, enabling it to process pipeline tasks.",
+      "description": "Promote a Kotodama worker from PENDING or DEACTIVATED status to ACTIVE, enabling audit execution.",
       "displayName": "Promote Worker to Active",
       "operations": [
         {
@@ -178,6 +205,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cpuUtilization": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CpuUtilization",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -202,15 +247,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "entrypoint": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Entrypoint",
           "required": true,
           "typeClasses": []
         },
@@ -276,21 +312,30 @@
             }
           }
         },
-        "isHealthy": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsHealthy",
-          "required": false,
-          "typeClasses": []
-        },
         "lastHeartbeat": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "LastHeartbeat",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +381,7 @@
     },
     "refresh-materialized-view": {
       "apiName": "refresh-materialized-view",
-      "description": "Forces a refresh of the MaterializedView and updates the lastRefreshed timestamp.",
+      "description": "Trigger a refresh of the materialized view, updating lastRefreshedAt and resetting isStale.",
       "displayName": "Refresh Materialized View",
       "operations": [
         {
@@ -345,6 +390,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -434,12 +488,30 @@
             }
           }
         },
-        "lastRefreshed": {
+        "isStale": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsStale",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastRefreshedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastRefreshed",
+          "displayName": "LastRefreshedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -452,6 +524,15 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "rowEstimate": {
           "dataType": {
             "type": "integer"
@@ -461,13 +542,13 @@
           "required": false,
           "typeClasses": []
         },
-        "sourceModel": {
+        "sourceObjectTypes": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceModel",
-          "required": true,
+          "displayName": "SourceObjectTypes",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +584,7 @@
     },
     "resolve-migration-note": {
       "apiName": "resolve-migration-note",
-      "description": "Sets isResolved to true on a PymagatamaMigrationNote, closing out the documented issue.",
+      "description": "Mark a Pymagatama migration note as resolved, recording the resolution timestamp.",
       "displayName": "Resolve Migration Note",
       "operations": [
         {
@@ -512,13 +593,13 @@
         }
       ],
       "parameters": {
-        "contentBody": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContentBody",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -628,12 +709,57 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ResolvedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "severity": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "Severity",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceSystem": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceSystem",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetSystem": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetSystem",
           "required": true,
           "typeClasses": []
         },
@@ -643,15 +769,6 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedTimestamp",
           "required": false,
           "typeClasses": []
         },
@@ -670,7 +787,7 @@
     },
     "rollback-alembic-migration": {
       "apiName": "rollback-alembic-migration",
-      "description": "Marks an AlembicMigration as rolled back and reverts the schema version, only if isReversible is true.",
+      "description": "Roll back an applied Alembic migration, reverting schema changes if the migration is reversible.",
       "displayName": "Rollback Alembic Migration",
       "operations": [
         {
@@ -679,13 +796,22 @@
         }
       ],
       "parameters": {
-        "appliedTimestamp": {
+        "appliedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AppliedTimestamp",
+          "displayName": "AppliedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -786,13 +912,31 @@
           "required": false,
           "typeClasses": []
         },
-        "migrationMessage": {
+        "migrationName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MigrationMessage",
+          "displayName": "MigrationName",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "revisionId": {
@@ -837,7 +981,7 @@
     },
     "run-sqlmesh-audit": {
       "apiName": "run-sqlmesh-audit",
-      "description": "Triggers execution of a SQLMesh audit model and updates the passRate and lastRunTimestamp properties.",
+      "description": "Execute a SQLMesh audit model, updating passRate and lastRunAt with current results.",
       "displayName": "Run SQLMesh Audit",
       "operations": [
         {
@@ -855,6 +999,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -870,7 +1023,7 @@
           },
           "description": "",
           "displayName": "DomainCategory",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -953,12 +1106,30 @@
             }
           }
         },
-        "lastRunTimestamp": {
+        "isBlocking": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsBlocking",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastRunAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastRunTimestamp",
+          "displayName": "LastRunAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -971,12 +1142,21 @@
           "required": false,
           "typeClasses": []
         },
-        "sqlFilePath": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SqlFilePath",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sqlPath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SqlPath",
           "required": true,
           "typeClasses": []
         },
@@ -1005,117 +1185,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kotodama-py under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AlembicMigration": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,19 +1296,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "affectedViews",
+          "apiName": "triggeredAudits",
           "cardinality": "MANY",
-          "displayName": "affectedViews",
-          "linkTypeRid": "ri.AlembicMigration.migration-affects-view.MaterializedView",
-          "objectTypeApiName": "MaterializedView",
+          "displayName": "triggeredAudits",
+          "linkTypeRid": "ri.AlembicMigration.migration-triggers-audit.SqlMeshAuditModel",
+          "objectTypeApiName": "SqlMeshAuditModel",
           "status": "ACTIVE"
         },
         {
-          "apiName": "referencedByNote",
+          "apiName": "coveringNotes",
           "cardinality": "ONE",
-          "displayName": "referencedByNote",
+          "displayName": "coveringNotes",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PymagatamaMigrationNote.note-documents-migration.AlembicMigration",
+          "linkTypeRid": "ri.PymagatamaMigrationNote.migration-note-covers-migration.AlembicMigration",
           "objectTypeApiName": "PymagatamaMigrationNote",
           "status": "ACTIVE"
         }
@@ -1145,7 +1317,7 @@
         "aliases": [],
         "apiName": "AlembicMigration",
         "datasources": [],
-        "description": "A database migration managed by Alembic for schema evolution of the Kotodama persistence layer.",
+        "description": "A database schema migration managed via Alembic, tracked through the Kotodama migration pipeline.",
         "displayName": "Alembic Migration",
         "icon": {
           "color": "#2D72D2",
@@ -1155,12 +1327,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "appliedTimestamp": {
+          "appliedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AppliedTimestamp",
-            "rid": "ri.AlembicMigration.appliedTimestamp",
+            "displayName": "AppliedAt",
+            "rid": "ri.AlembicMigration.appliedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AlembicMigration.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1239,12 +1423,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "migrationMessage": {
+          "migrationName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MigrationMessage",
-            "rid": "ri.AlembicMigration.migrationMessage",
+            "displayName": "MigrationName",
+            "rid": "ri.AlembicMigration.migrationName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AlembicMigration.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AlembicMigration.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1309,7 +1517,7 @@
     "KotobaSform": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1330,7 +1538,7 @@
         "aliases": [],
         "apiName": "KotobaSform",
         "datasources": [],
-        "description": "A Kotoba S-form specification governing ontology artifacts, invariants, and view definitions.",
+        "description": "A Kotoba language S-form specification governing ontology behavior and invariant enforcement.",
         "displayName": "Kotoba S-Form",
         "icon": {
           "color": "#2D72D2",
@@ -1340,6 +1548,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.KotobaSform.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaSform.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1352,12 +1584,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdTimestamp": {
+          "deactivatedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CreatedTimestamp",
-            "rid": "ri.KotobaSform.createdTimestamp",
+            "displayName": "DeactivatedAt",
+            "rid": "ri.KotobaSform.deactivatedAt",
             "status": {
               "type": "active"
             },
@@ -1448,6 +1680,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaSform.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaSform.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1471,18 +1727,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "viewEdnPath": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ViewEdnPath",
-            "rid": "ri.KotobaSform.viewEdnPath",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.KotobaSform",
@@ -1494,7 +1738,7 @@
     "KotodamaWorker": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1503,20 +1747,46 @@
       },
       "linkTypes": [
         {
-          "apiName": "auditedModels",
+          "apiName": "executedAudits",
           "cardinality": "MANY",
-          "displayName": "auditedModels",
-          "linkTypeRid": "ri.KotodamaWorker.worker-audits-model.SqlMeshAuditModel",
+          "displayName": "executedAudits",
+          "linkTypeRid": "ri.KotodamaWorker.worker-executes-audit.SqlMeshAuditModel",
           "objectTypeApiName": "SqlMeshAuditModel",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingForm",
+          "apiName": "governingSform",
           "cardinality": "ONE",
-          "displayName": "governingForm",
+          "displayName": "governingSform",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.KotobaSform.sform-governs-worker.KotodamaWorker",
           "objectTypeApiName": "KotobaSform",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "refreshedViews",
+          "cardinality": "MANY",
+          "displayName": "refreshedViews",
+          "linkTypeRid": "ri.KotodamaWorker.worker-refreshes-view.MaterializedView",
+          "objectTypeApiName": "MaterializedView",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kotodama-py-ops-to-repository-anchor.KotodamaWorker",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kotodama-py-ops-to-canonical-parent.KotodamaWorker",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1524,7 +1794,7 @@
         "aliases": [],
         "apiName": "KotodamaWorker",
         "datasources": [],
-        "description": "A Python worker process extracted from the legacy kotoba-kotodama tree, responsible for migration and operational tasks.",
+        "description": "A Python worker process managed by the Kotodama runtime, responsible for executing SQLMesh audits and migration tasks.",
         "displayName": "Kotodama Worker",
         "icon": {
           "color": "#2D72D2",
@@ -1534,6 +1804,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotodamaWorker.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cpuUtilization": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CpuUtilization",
+            "rid": "ri.KotodamaWorker.cpuUtilization",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1570,18 +1864,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entrypoint": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Entrypoint",
-            "rid": "ri.KotodamaWorker.entrypoint",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1606,24 +1888,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isHealthy": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsHealthy",
-            "rid": "ri.KotodamaWorker.isHealthy",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "lastHeartbeat": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "LastHeartbeat",
             "rid": "ri.KotodamaWorker.lastHeartbeat",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotodamaWorker.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotodamaWorker.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1688,7 +1982,7 @@
     "MaterializedView": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1697,21 +1991,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "auditedView",
+          "apiName": "refreshingWorkers",
           "cardinality": "ONE",
-          "displayName": "auditedView",
+          "displayName": "refreshingWorkers",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SqlMeshAuditModel.audit-depends-on-view.MaterializedView",
-          "objectTypeApiName": "SqlMeshAuditModel",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "causingMigration",
-          "cardinality": "ONE",
-          "displayName": "causingMigration",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AlembicMigration.migration-affects-view.MaterializedView",
-          "objectTypeApiName": "AlembicMigration",
+          "linkTypeRid": "ri.KotodamaWorker.worker-refreshes-view.MaterializedView",
+          "objectTypeApiName": "KotodamaWorker",
           "status": "ACTIVE"
         }
       ],
@@ -1719,7 +2004,7 @@
         "aliases": [],
         "apiName": "MaterializedView",
         "datasources": [],
-        "description": "A SQLMesh materialized view model (mv_*) that aggregates actor, agent, or economy data for downstream consumption.",
+        "description": "A materialized view maintained by the Kotodama pipeline for fast ontology query resolution.",
         "displayName": "Materialized View",
         "icon": {
           "color": "#2D72D2",
@@ -1729,6 +2014,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MaterializedView.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1789,12 +2086,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastRefreshed": {
+          "isStale": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsStale",
+            "rid": "ri.MaterializedView.isStale",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastRefreshedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastRefreshed",
-            "rid": "ri.MaterializedView.lastRefreshed",
+            "displayName": "LastRefreshedAt",
+            "rid": "ri.MaterializedView.lastRefreshedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MaterializedView.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1813,6 +2134,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MaterializedView.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "rowEstimate": {
             "dataType": {
               "type": "integer"
@@ -1825,12 +2158,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceModel": {
+          "sourceObjectTypes": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceModel",
-            "rid": "ri.MaterializedView.sourceModel",
+            "displayName": "SourceObjectTypes",
+            "rid": "ri.MaterializedView.sourceObjectTypes",
             "status": {
               "type": "active"
             },
@@ -1883,7 +2216,7 @@
     "PymagatamaMigrationNote": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1892,10 +2225,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "documentedMigrations",
+          "apiName": "coveredMigrations",
           "cardinality": "MANY",
-          "displayName": "documentedMigrations",
-          "linkTypeRid": "ri.PymagatamaMigrationNote.note-documents-migration.AlembicMigration",
+          "displayName": "coveredMigrations",
+          "linkTypeRid": "ri.PymagatamaMigrationNote.migration-note-covers-migration.AlembicMigration",
           "objectTypeApiName": "AlembicMigration",
           "status": "ACTIVE"
         }
@@ -1904,7 +2237,7 @@
         "aliases": [],
         "apiName": "PymagatamaMigrationNote",
         "datasources": [],
-        "description": "A documentation artifact capturing migration decisions, known issues, and operational notes for the Pymagatama transition.",
+        "description": "A migration note documenting legacy-to-Python transition decisions and compatibility constraints.",
         "displayName": "Pymagatama Migration Note",
         "icon": {
           "color": "#2D72D2",
@@ -1914,12 +2247,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "contentBody": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentBody",
-            "rid": "ri.PymagatamaMigrationNote.contentBody",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PymagatamaMigrationNote.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2010,6 +2343,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PymagatamaMigrationNote.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PymagatamaMigrationNote.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolvedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ResolvedAt",
+            "rid": "ri.PymagatamaMigrationNote.resolvedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "severity": {
             "dataType": {
               "type": "string"
@@ -2022,24 +2391,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "updatedAt": {
+          "sourceSystem": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "UpdatedAt",
-            "rid": "ri.PymagatamaMigrationNote.updatedAt",
+            "displayName": "SourceSystem",
+            "rid": "ri.PymagatamaMigrationNote.sourceSystem",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "updatedTimestamp": {
+          "targetSystem": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetSystem",
+            "rid": "ri.PymagatamaMigrationNote.targetSystem",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "UpdatedTimestamp",
-            "rid": "ri.PymagatamaMigrationNote.updatedTimestamp",
+            "displayName": "UpdatedAt",
+            "rid": "ri.PymagatamaMigrationNote.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2068,7 +2449,7 @@
     "SqlMeshAuditModel": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2077,20 +2458,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "responsibleWorker",
+          "apiName": "executingWorkers",
           "cardinality": "ONE",
-          "displayName": "responsibleWorker",
+          "displayName": "executingWorkers",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KotodamaWorker.worker-audits-model.SqlMeshAuditModel",
+          "linkTypeRid": "ri.KotodamaWorker.worker-executes-audit.SqlMeshAuditModel",
           "objectTypeApiName": "KotodamaWorker",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceViews",
-          "cardinality": "MANY",
-          "displayName": "sourceViews",
-          "linkTypeRid": "ri.SqlMeshAuditModel.audit-depends-on-view.MaterializedView",
-          "objectTypeApiName": "MaterializedView",
+          "apiName": "triggeringMigrations",
+          "cardinality": "ONE",
+          "displayName": "triggeringMigrations",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AlembicMigration.migration-triggers-audit.SqlMeshAuditModel",
+          "objectTypeApiName": "AlembicMigration",
           "status": "ACTIVE"
         }
       ],
@@ -2098,7 +2480,7 @@
         "aliases": [],
         "apiName": "SqlMeshAuditModel",
         "datasources": [],
-        "description": "A SQLMesh audit model used to validate data quality across domains such as fiscal, telecom, and logistics.",
+        "description": "A SQLMesh audit model definition used to validate data quality across the Kotodama pipeline.",
         "displayName": "SQLMesh Audit Model",
         "icon": {
           "color": "#2D72D2",
@@ -2114,6 +2496,18 @@
             },
             "displayName": "AuditName",
             "rid": "ri.SqlMeshAuditModel.auditName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SqlMeshAuditModel.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2192,12 +2586,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastRunTimestamp": {
+          "isBlocking": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsBlocking",
+            "rid": "ri.SqlMeshAuditModel.isBlocking",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastRunAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastRunTimestamp",
-            "rid": "ri.SqlMeshAuditModel.lastRunTimestamp",
+            "displayName": "LastRunAt",
+            "rid": "ri.SqlMeshAuditModel.lastRunAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SqlMeshAuditModel.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2216,12 +2634,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sqlFilePath": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SqlFilePath",
-            "rid": "ri.SqlMeshAuditModel.sqlFilePath",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SqlMeshAuditModel.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sqlPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SqlPath",
+            "rid": "ri.SqlMeshAuditModel.sqlPath",
             "status": {
               "type": "active"
             },
@@ -2258,54 +2688,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kotodamaPyOpsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kotodamaPyOpsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kotodama-py-ops-to-repository-anchor.KotodamaWorker",
+          "objectTypeApiName": "KotodamaWorker",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kotodamaPyOpsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kotodamaPyOpsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kotodama-py-ops-to-canonical-parent.KotodamaWorker",
+          "objectTypeApiName": "KotodamaWorker",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKotodamaPy",
-    "description": "Ontology for managing Kotodama Python worker pipelines, SQLMesh audit models, and Kotoba S-form governance artifacts across the cloud-itonami platform.",
-    "displayName": "Kotodama Python Worker Ontology",
+    "description": "Ontology for Kotodama Python worker, SQLMesh audit, Alembic migration, and Kotoba S-form lifecycle management within the cloud-itonami platform.",
+    "displayName": "Kotodama Python Operations Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kotodama-py-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

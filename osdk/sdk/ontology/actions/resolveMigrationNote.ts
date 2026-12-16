@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace resolveMigrationNote {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contentBody: {
-      displayName: 'ContentBody';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -59,20 +59,44 @@ export namespace resolveMigrationNote {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resolvedAt: {
+      displayName: 'ResolvedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     severity: {
       displayName: 'Severity';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceSystem: {
+      displayName: 'SourceSystem';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSystem: {
+      displayName: 'TargetSystem';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    updatedTimestamp: {
-      displayName: 'UpdatedTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -86,10 +110,10 @@ export namespace resolveMigrationNote {
   };
 
   /**
-   * Sets isResolved to true on a PymagatamaMigrationNote, closing out the documented issue.
+   * Mark a Pymagatama migration note as resolved, recording the resolution timestamp.
    */
   export interface Params {
-    readonly contentBody: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,11 +129,19 @@ export namespace resolveMigrationNote {
 
     readonly noteTitle: ActionParam.PrimitiveType<'string'>;
 
-    readonly severity: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolvedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly severity?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceSystem: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSystem: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly updatedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -117,7 +149,7 @@ export namespace resolveMigrationNote {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets isResolved to true on a PymagatamaMigrationNote, closing out the documented issue.
+     * Mark a Pymagatama migration note as resolved, recording the resolution timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: resolveMigrationNote.Params,
@@ -132,13 +164,13 @@ export namespace resolveMigrationNote {
 }
 
 /**
- * Sets isResolved to true on a PymagatamaMigrationNote, closing out the documented issue.
+ * Mark a Pymagatama migration note as resolved, recording the resolution timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} contentBody
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -146,15 +178,19 @@ export namespace resolveMigrationNote {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
  * @param {ActionParam.PrimitiveType<"string">} noteTitle
- * @param {ActionParam.PrimitiveType<"string">} severity
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [resolvedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [severity]
+ * @param {ActionParam.PrimitiveType<"string">} sourceSystem
+ * @param {ActionParam.PrimitiveType<"string">} targetSystem
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"timestamp">} [updatedTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface resolveMigrationNote extends ActionDefinition<resolveMigrationNote.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'resolveMigrationNote';
-    description: 'Sets isResolved to true on a PymagatamaMigrationNote, closing out the documented issue.';
+    description: 'Mark a Pymagatama migration note as resolved, recording the resolution timestamp.';
     displayName: 'Resolve Migration Note';
     modifiedEntities: {
       PymagatamaMigrationNote: {

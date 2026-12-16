@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MaterializedView } from './MaterializedView.js';
+import type { SqlMeshAuditModel } from './SqlMeshAuditModel.js';
 import type { PymagatamaMigrationNote } from './PymagatamaMigrationNote.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,31 +18,40 @@ import type {
 
 export namespace AlembicMigration {
   export type PropertyKeys =
-    | 'appliedTimestamp'
+    | 'appliedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isReversible'
-    | 'migrationMessage'
+    | 'migrationName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'revisionId'
     | 'schemaVersion'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly affectedViews: MaterializedView.ObjectSet;
-    readonly referencedByNote: $SingleLinkAccessor<PymagatamaMigrationNote>;
+    readonly coveringNotes: $SingleLinkAccessor<PymagatamaMigrationNote>;
+    readonly triggeredAudits: SqlMeshAuditModel.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AppliedTimestamp'
+     *   display name: 'AppliedAt'
      */
-    readonly appliedTimestamp: $PropType['timestamp'] | undefined;
+    readonly appliedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,9 +91,21 @@ export namespace AlembicMigration {
     /**
      *   property status: active
      *
-     *   display name: 'MigrationMessage'
+     *   display name: 'MigrationName'
      */
-    readonly migrationMessage: $PropType['string'] | undefined;
+    readonly migrationName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface AlembicMigration extends $ObjectTypeDefinition {
     strictProps: AlembicMigration.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AlembicMigration';
-    description: 'A database migration managed by Alembic for schema evolution of the Kotodama persistence layer.';
+    description: 'A database schema migration managed via Alembic, tracked through the Kotodama migration pipeline.';
     displayName: 'Alembic Migration';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface AlembicMigration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      affectedViews: $ObjectMetadata.Link<MaterializedView, true>;
-      referencedByNote: $ObjectMetadata.Link<PymagatamaMigrationNote, false>;
+      coveringNotes: $ObjectMetadata.Link<PymagatamaMigrationNote, false>;
+      triggeredAudits: $ObjectMetadata.Link<SqlMeshAuditModel, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +185,15 @@ export interface AlembicMigration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AppliedTimestamp'
+       *   display name: 'AppliedAt'
        */
-      appliedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      appliedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,9 +233,21 @@ export interface AlembicMigration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MigrationMessage'
+       *   display name: 'MigrationName'
        */
-      migrationMessage: $PropertyDef<'string', 'nullable', 'single'>;
+      migrationName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

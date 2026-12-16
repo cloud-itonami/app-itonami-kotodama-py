@@ -17,8 +17,10 @@ import type {
 
 export namespace KotobaSform {
   export type PropertyKeys =
+    | 'activatedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'createdTimestamp'
+    | 'deactivatedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
@@ -26,9 +28,10 @@ export namespace KotobaSform {
     | 'governanceStatus'
     | 'invariantCount'
     | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'viewEdnPath';
+    | 'validationDigest';
 
   export interface Links {
     readonly governedWorkers: KotodamaWorker.ObjectSet;
@@ -38,15 +41,27 @@ export namespace KotobaSform {
     /**
      *   property status: active
      *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CreatedTimestamp'
+     *   display name: 'DeactivatedAt'
      */
-    readonly createdTimestamp: $PropType['timestamp'] | undefined;
+    readonly deactivatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -92,6 +107,18 @@ export namespace KotobaSform {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -101,12 +128,6 @@ export namespace KotobaSform {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ViewEdnPath'
-     */
-    readonly viewEdnPath: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +158,7 @@ export interface KotobaSform extends $ObjectTypeDefinition {
     strictProps: KotobaSform.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaSform';
-    description: 'A Kotoba S-form specification governing ontology artifacts, invariants, and view definitions.';
+    description: 'A Kotoba language S-form specification governing ontology behavior and invariant enforcement.';
     displayName: 'Kotoba S-Form';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface KotobaSform extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       governedWorkers: $ObjectMetadata.Link<KotodamaWorker, true>;
@@ -161,15 +182,27 @@ export interface KotobaSform extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CreatedTimestamp'
+       *   display name: 'DeactivatedAt'
        */
-      createdTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      deactivatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,6 +248,18 @@ export interface KotobaSform extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -224,12 +269,6 @@ export interface KotobaSform extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ViewEdnPath'
-       */
-      viewEdnPath: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KotobaSform';
     status: 'ACTIVE';

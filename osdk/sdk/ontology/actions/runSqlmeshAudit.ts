@@ -17,6 +17,12 @@ export namespace runSqlmeshAudit {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -26,7 +32,7 @@ export namespace runSqlmeshAudit {
     domainCategory: {
       displayName: 'DomainCategory';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     egressPermitted: {
@@ -53,11 +59,23 @@ export namespace runSqlmeshAudit {
       nullable: false;
       type: 'string';
     };
-    lastRunTimestamp: {
-      displayName: 'LastRunTimestamp';
+    isBlocking: {
+      displayName: 'IsBlocking';
       multiplicity: false;
       nullable: true;
+      type: 'boolean';
+    };
+    lastRunAt: {
+      displayName: 'LastRunAt';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     passRate: {
       displayName: 'PassRate';
@@ -65,8 +83,14 @@ export namespace runSqlmeshAudit {
       nullable: true;
       type: 'double';
     };
-    sqlFilePath: {
-      displayName: 'SqlFilePath';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sqlPath: {
+      displayName: 'SqlPath';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,14 +110,16 @@ export namespace runSqlmeshAudit {
   };
 
   /**
-   * Triggers execution of a SQLMesh audit model and updates the passRate and lastRunTimestamp properties.
+   * Execute a SQLMesh audit model, updating passRate and lastRunAt with current results.
    */
   export interface Params {
     readonly auditName: ActionParam.PrimitiveType<'string'>;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly domainCategory: ActionParam.PrimitiveType<'string'>;
+    readonly domainCategory?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +129,17 @@ export namespace runSqlmeshAudit {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastRunTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isBlocking?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lastRunAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly passRate?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly sqlFilePath: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sqlPath: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace runSqlmeshAudit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Triggers execution of a SQLMesh audit model and updates the passRate and lastRunTimestamp properties.
+     * Execute a SQLMesh audit model, updating passRate and lastRunAt with current results.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runSqlmeshAudit.Params,
@@ -132,29 +164,33 @@ export namespace runSqlmeshAudit {
 }
 
 /**
- * Triggers execution of a SQLMesh audit model and updates the passRate and lastRunTimestamp properties.
+ * Execute a SQLMesh audit model, updating passRate and lastRunAt with current results.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} auditName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} domainCategory
+ * @param {ActionParam.PrimitiveType<"string">} [domainCategory]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunTimestamp]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isBlocking]
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastRunAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} [passRate]
- * @param {ActionParam.PrimitiveType<"string">} sqlFilePath
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sqlPath
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runSqlmeshAudit extends ActionDefinition<runSqlmeshAudit.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runSqlmeshAudit';
-    description: 'Triggers execution of a SQLMesh audit model and updates the passRate and lastRunTimestamp properties.';
+    description: 'Execute a SQLMesh audit model, updating passRate and lastRunAt with current results.';
     displayName: 'Run SQLMesh Audit';
     modifiedEntities: {
       SqlMeshAuditModel: {

@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteWorkerToActive {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    cpuUtilization: {
+      displayName: 'CpuUtilization';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,12 +41,6 @@ export namespace promoteWorkerToActive {
       nullable: false;
       type: 'string';
     };
-    entrypoint: {
-      displayName: 'Entrypoint';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,17 +53,23 @@ export namespace promoteWorkerToActive {
       nullable: false;
       type: 'string';
     };
-    isHealthy: {
-      displayName: 'IsHealthy';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     lastHeartbeat: {
       displayName: 'LastHeartbeat';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     status: {
       displayName: 'Status';
@@ -86,24 +98,28 @@ export namespace promoteWorkerToActive {
   };
 
   /**
-   * Sets a KotodamaWorker's status to 'active' and marks it as healthy, enabling it to process pipeline tasks.
+   * Promote a Kotodama worker from PENDING or DEACTIVATED status to ACTIVE, enabling audit execution.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly cpuUtilization?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly entrypoint: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isHealthy?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastHeartbeat: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly lastHeartbeat?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly status: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +133,7 @@ export namespace promoteWorkerToActive {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets a KotodamaWorker's status to 'active' and marks it as healthy, enabling it to process pipeline tasks.
+     * Promote a Kotodama worker from PENDING or DEACTIVATED status to ACTIVE, enabling audit execution.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteWorkerToActive.Params,
@@ -132,20 +148,22 @@ export namespace promoteWorkerToActive {
 }
 
 /**
- * Sets a KotodamaWorker's status to 'active' and marks it as healthy, enabling it to process pipeline tasks.
+ * Promote a Kotodama worker from PENDING or DEACTIVATED status to ACTIVE, enabling audit execution.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [cpuUtilization]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} entrypoint
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isHealthy]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastHeartbeat]
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastHeartbeat
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +172,7 @@ export namespace promoteWorkerToActive {
 export interface promoteWorkerToActive extends ActionDefinition<promoteWorkerToActive.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteWorkerToActive';
-    description: "Sets a KotodamaWorker's status to 'active' and marks it as healthy, enabling it to process pipeline tasks.";
+    description: 'Promote a Kotodama worker from PENDING or DEACTIVATED status to ACTIVE, enabling audit execution.';
     displayName: 'Promote Worker to Active';
     modifiedEntities: {
       KotodamaWorker: {

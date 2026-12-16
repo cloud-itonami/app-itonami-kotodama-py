@@ -3,6 +3,9 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SqlMeshAuditModel } from './SqlMeshAuditModel.js';
 import type { KotobaSform } from './KotobaSform.js';
+import type { MaterializedView } from './MaterializedView.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +21,42 @@ import type {
 
 export namespace KotodamaWorker {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'cpuUtilization'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'entrypoint'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isHealthy'
     | 'lastHeartbeat'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'status'
     | 'updatedAt'
     | 'validationDigest'
     | 'workerName';
 
   export interface Links {
-    readonly auditedModels: SqlMeshAuditModel.ObjectSet;
-    readonly governingForm: $SingleLinkAccessor<KotobaSform>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly executedAudits: SqlMeshAuditModel.ObjectSet;
+    readonly governingSform: $SingleLinkAccessor<KotobaSform>;
+    readonly refreshedViews: MaterializedView.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CpuUtilization'
+     */
+    readonly cpuUtilization: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +78,6 @@ export namespace KotodamaWorker {
     /**
      *   property status: active
      *
-     *   display name: 'Entrypoint'
-     */
-    readonly entrypoint: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,15 +90,21 @@ export namespace KotodamaWorker {
     /**
      *   property status: active
      *
-     *   display name: 'IsHealthy'
-     */
-    readonly isHealthy: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LastHeartbeat'
      */
     readonly lastHeartbeat: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +159,7 @@ export interface KotodamaWorker extends $ObjectTypeDefinition {
     strictProps: KotodamaWorker.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotodamaWorker';
-    description: 'A Python worker process extracted from the legacy kotoba-kotodama tree, responsible for migration and operational tasks.';
+    description: 'A Python worker process managed by the Kotodama runtime, responsible for executing SQLMesh audits and migration tasks.';
     displayName: 'Kotodama Worker';
     icon: {
       type: 'blueprint';
@@ -148,19 +168,34 @@ export interface KotodamaWorker extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditedModels: $ObjectMetadata.Link<SqlMeshAuditModel, true>;
-      governingForm: $ObjectMetadata.Link<KotobaSform, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      executedAudits: $ObjectMetadata.Link<SqlMeshAuditModel, true>;
+      governingSform: $ObjectMetadata.Link<KotobaSform, false>;
+      refreshedViews: $ObjectMetadata.Link<MaterializedView, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CpuUtilization'
+       */
+      cpuUtilization: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +217,6 @@ export interface KotodamaWorker extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Entrypoint'
-       */
-      entrypoint: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,15 +229,21 @@ export interface KotodamaWorker extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsHealthy'
-       */
-      isHealthy: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LastHeartbeat'
        */
       lastHeartbeat: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
