@@ -17,7 +17,7 @@ import type {
 
 export namespace PymagatamaMigrationNote {
   export type PropertyKeys =
-    | 'contentBody'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -25,22 +25,26 @@ export namespace PymagatamaMigrationNote {
     | 'governanceStatus'
     | 'isResolved'
     | 'noteTitle'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'resolvedAt'
     | 'severity'
+    | 'sourceSystem'
+    | 'targetSystem'
     | 'updatedAt'
-    | 'updatedTimestamp'
     | 'validationDigest';
 
   export interface Links {
-    readonly documentedMigrations: AlembicMigration.ObjectSet;
+    readonly coveredMigrations: AlembicMigration.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContentBody'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contentBody: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,21 +90,45 @@ export namespace PymagatamaMigrationNote {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolvedAt'
+     */
+    readonly resolvedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Severity'
      */
     readonly severity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UpdatedAt'
+     *   display name: 'SourceSystem'
      */
-    readonly updatedAt: $PropType['timestamp'] | undefined;
+    readonly sourceSystem: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UpdatedTimestamp'
+     *   display name: 'TargetSystem'
      */
-    readonly updatedTimestamp: $PropType['timestamp'] | undefined;
+    readonly targetSystem: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface PymagatamaMigrationNote extends $ObjectTypeDefinition {
     strictProps: PymagatamaMigrationNote.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PymagatamaMigrationNote';
-    description: 'A documentation artifact capturing migration decisions, known issues, and operational notes for the Pymagatama transition.';
+    description: 'A migration note documenting legacy-to-Python transition decisions and compatibility constraints.';
     displayName: 'Pymagatama Migration Note';
     icon: {
       type: 'blueprint';
@@ -146,13 +174,13 @@ export interface PymagatamaMigrationNote extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      documentedMigrations: $ObjectMetadata.Link<AlembicMigration, true>;
+      coveredMigrations: $ObjectMetadata.Link<AlembicMigration, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +189,9 @@ export interface PymagatamaMigrationNote extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContentBody'
+       *   display name: 'CanonicalTargetId'
        */
-      contentBody: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,21 +237,45 @@ export interface PymagatamaMigrationNote extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolvedAt'
+       */
+      resolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Severity'
        */
       severity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UpdatedAt'
+       *   display name: 'SourceSystem'
        */
-      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      sourceSystem: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UpdatedTimestamp'
+       *   display name: 'TargetSystem'
        */
-      updatedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSystem: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,14 +11,26 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deactivateSform {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activatedAt: {
+      displayName: 'ActivatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    createdTimestamp: {
-      displayName: 'CreatedTimestamp';
+    deactivatedAt: {
+      displayName: 'DeactivatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -56,14 +68,26 @@ export namespace deactivateSform {
     invariantCount: {
       displayName: 'InvariantCount';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,21 +101,19 @@ export namespace deactivateSform {
       nullable: false;
       type: 'string';
     };
-    viewEdnPath: {
-      displayName: 'ViewEdnPath';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Sets isActive to false on a KotobaSForm, halting governance enforcement for associated workers.
+   * Deactivate a Kotoba S-form, setting isActive to false and recording the deactivation timestamp.
    */
   export interface Params {
+    readonly activatedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly createdTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly deactivatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,21 +125,23 @@ export namespace deactivateSform {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly invariantCount: ActionParam.PrimitiveType<'integer'>;
+    readonly invariantCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly viewEdnPath: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets isActive to false on a KotobaSForm, halting governance enforcement for associated workers.
+     * Deactivate a Kotoba S-form, setting isActive to false and recording the deactivation timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deactivateSform.Params,
@@ -132,29 +156,32 @@ export namespace deactivateSform {
 }
 
 /**
- * Sets isActive to false on a KotobaSForm, halting governance enforcement for associated workers.
+ * Deactivate a Kotoba S-form, setting isActive to false and recording the deactivation timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} activatedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [createdTimestamp]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [deactivatedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} formName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} invariantCount
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"integer">} [invariantCount]
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} viewEdnPath
  */
 export interface deactivateSform extends ActionDefinition<deactivateSform.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deactivateSform';
-    description: 'Sets isActive to false on a KotobaSForm, halting governance enforcement for associated workers.';
+    description: 'Deactivate a Kotoba S-form, setting isActive to false and recording the deactivation timestamp.';
     displayName: 'Deactivate S-Form';
     modifiedEntities: {
       KotobaSform: {

@@ -13,9 +13,11 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   AlembicMigration,
+  RepositoryAnchor,
   KotobaSform,
   KotodamaWorker,
   MaterializedView,
+  SekaiShushuDomain,
   PymagatamaMigrationNote,
   SqlMeshAuditModel,
 } from './ontology/objects.js';

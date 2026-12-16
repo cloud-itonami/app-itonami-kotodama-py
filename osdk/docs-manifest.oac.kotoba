@@ -1,0 +1,102 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-kotodama-py
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kotodamapyops.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-kotodama-py")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 15)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "PYMAGATAMA-MIGRATION-NOTES.md")
+    (:md/role :doc)
+    (:md/bytes 5781)
+    (:md/sha256 "5f0f2844a76748194d0d0452cefe96fba7b365aad4a27560e060f8637392ffdd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 256)
+    (:md/sha256 "4fb8ec0bbf5da571ab3dacc7ef520433211b108033f0a6783ded71d6af83197d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "oshikatsu_app_migration_report.md")
+    (:md/role :doc)
+    (:md/bytes 814)
+    (:md/sha256 "997fd4d591fa8068fd12617bac97c7ddf30eabd8c04c0d07845c54de850edc8e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "sqlmesh/kotoba/README.md")
+    (:md/role :readme)
+    (:md/bytes 2569)
+    (:md/sha256 "4892b8900f30a77fbd6f119bbe4369e8da5be93e61e58d919cff9f29e0d445ab"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "src/kotodama/nv_compat/README.md")
+    (:md/role :readme)
+    (:md/bytes 1456)
+    (:md/sha256 "3d4266996b797aaf23b44725b5abad072d3810cf8aacfa21ce44bf7936942e6a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "src/kotodama/organism/sensors/legal/README.md")
+    (:md/role :readme)
+    (:md/bytes 3381)
+    (:md/sha256 "b6b75b60dc0cdcfb67607895b26686f2ec78b1f0d6cf33144954b53e42625e30"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "src/kotodama/projects/ameno/README.md")
+    (:md/role :readme)
+    (:md/bytes 3949)
+    (:md/sha256 "0d260529fa08db974d2e5fbbb77fb8624095c921170e1b39f9e82051ed586d8a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "src/kotodama/projects/uhl_right_neural/dmn/abi_candidacy.md")
+    (:md/role :doc)
+    (:md/bytes 3095)
+    (:md/sha256 "0ea40a4cb487fdfbf1d0a1fd2f6409652be1341bc64a19bb94762b67efdab16a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "src/kotodama/projects/uhl_right_neural/dmn/neurotrophin_eligibility.md")
+    (:md/role :doc)
+    (:md/bytes 2706)
+    (:md/sha256 "83a8c0dbfee477fc052f37bea18ef04703d5d25f1d487869351f84a1bfd1f080"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "src/kotodama/projects/uhl_right_neural/dmn/otof_eligibility.md")
+    (:md/role :doc)
+    (:md/bytes 3086)
+    (:md/sha256 "2b1ad6b98a35ad88eafc13eb6b37d721ecd8f597af4b4bda3ea512316aa2505e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "src/kotodama/projects/uhl_right_neural/dmn/plasticity_gate.md")
+    (:md/role :doc)
+    (:md/bytes 2716)
+    (:md/sha256 "9f543b2c82a3c33eaa09b37b64cf7bd50721097e65038aa8a0f5f9f8eaa067c6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "src/kotodama/projects/uhl_right_neural/dmn/regulatory_pathway.md")
+    (:md/role :doc)
+    (:md/bytes 3473)
+    (:md/sha256 "8f7841137166e65ff62fd649871b45f1a4ab1ddbaa0e6bbf3634ffa3788cd23f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "src/kotodama/projects/uhl_right_neural/dmn/reprogramming_eligibility.md")
+    (:md/role :doc)
+    (:md/bytes 3094)
+    (:md/sha256 "2b875557149db6497eed1fa4dfb88c2b32e49aa42abacecde02c20b79a7a31ff"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "src/kotodama/projects/uhl_right_neural/dmn/substrate_classifier.md")
+    (:md/role :doc)
+    (:md/bytes 4120)
+    (:md/sha256 "51484464a3d9ff97bdb4e4f5a34be6d89d8accd6c4f00d9d5f94d044a133fa49"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "src/kotodama/projects/uhl_right_neural/seed/README.md")
+    (:md/role :readme)
+    (:md/bytes 4450)
+    (:md/sha256 "9055474b8fa3356c0810c5b2ee56ab8ac0abfb2c43ae752791fc60d4f240f415"))
+
+)

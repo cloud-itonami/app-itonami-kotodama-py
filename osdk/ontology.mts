@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kotodama-py under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,69 +128,23 @@ export const objKotodamaWorker = defineObject({
   apiName: "KotodamaWorker",
   displayName: "Kotodama Worker",
   pluralDisplayName: "Kotodama Workers",
-  description: "A Python worker process extracted from the legacy kotoba-kotodama tree, responsible for migration and operational tasks.",
+  description: "A Python worker process managed by the Kotodama runtime, responsible for executing SQLMesh audits and migration tasks.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     workerName: str(),
-    entrypoint: str(),
     status: str(),
     lastHeartbeat: ts(),
-    isHealthy: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSqlMeshAuditModel = defineObject({
-  apiName: "SqlMeshAuditModel",
-  displayName: "SQLMesh Audit Model",
-  pluralDisplayName: "SQLMesh Audit Models",
-  description: "A SQLMesh audit model used to validate data quality across domains such as fiscal, telecom, and logistics.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    auditName: str(),
-    domainCategory: str(),
-    sqlFilePath: str(),
-    lastRunTimestamp: ts(),
-    passRate: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objKotobaSform = defineObject({
-  apiName: "KotobaSform",
-  displayName: "Kotoba S-Form",
-  pluralDisplayName: "Kotoba S-Forms",
-  description: "A Kotoba S-form specification governing ontology artifacts, invariants, and view definitions.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    formName: str(),
-    viewEdnPath: str(),
-    invariantCount: int(),
-    isActive: bool(),
-    createdTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    cpuUtilization: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,45 +154,79 @@ export const objAlembicMigration = defineObject({
   apiName: "AlembicMigration",
   displayName: "Alembic Migration",
   pluralDisplayName: "Alembic Migrations",
-  description: "A database migration managed by Alembic for schema evolution of the Kotodama persistence layer.",
+  description: "A database schema migration managed via Alembic, tracked through the Kotodama migration pipeline.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     revisionId: str(),
-    migrationMessage: str(),
-    appliedTimestamp: ts(),
+    migrationName: str(),
+    appliedAt: ts(),
     isReversible: bool(),
     schemaVersion: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objMaterializedView = defineObject({
-  apiName: "MaterializedView",
-  displayName: "Materialized View",
-  pluralDisplayName: "Materialized Views",
-  description: "A SQLMesh materialized view model (mv_*) that aggregates actor, agent, or economy data for downstream consumption.",
+export const objSqlMeshAuditModel = defineObject({
+  apiName: "SqlMeshAuditModel",
+  displayName: "SQLMesh Audit Model",
+  pluralDisplayName: "SQLMesh Audit Models",
+  description: "A SQLMesh audit model definition used to validate data quality across the Kotodama pipeline.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    viewName: str(),
-    sourceModel: str(),
-    refreshIntervalSeconds: int(),
-    lastRefreshed: ts(),
-    rowEstimate: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    auditName: str(),
+    sqlPath: str(),
+    lastRunAt: ts(),
+    passRate: dbl(),
+    isBlocking: bool(),
+    domainCategory: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objKotobaSform = defineObject({
+  apiName: "KotobaSform",
+  displayName: "Kotoba S-Form",
+  pluralDisplayName: "Kotoba S-Forms",
+  description: "A Kotoba language S-form specification governing ontology behavior and invariant enforcement.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    formName: str(),
+    isActive: bool(),
+    activatedAt: ts(),
+    deactivatedAt: ts(),
+    invariantCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,66 +236,98 @@ export const objPymagatamaMigrationNote = defineObject({
   apiName: "PymagatamaMigrationNote",
   displayName: "Pymagatama Migration Note",
   pluralDisplayName: "Pymagatama Migration Notes",
-  description: "A documentation artifact capturing migration decisions, known issues, and operational notes for the Pymagatama transition.",
+  description: "A migration note documenting legacy-to-Python transition decisions and compatibility constraints.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     noteTitle: str(),
-    contentBody: str(),
-    severity: str(),
+    sourceSystem: str(),
+    targetSystem: str(),
+    resolvedAt: ts(),
     isResolved: bool(),
-    updatedTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    severity: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkWorkerAuditsModel = defineLink({
-  apiName: "workerAuditsModel",
+export const objMaterializedView = defineObject({
+  apiName: "MaterializedView",
+  displayName: "Materialized View",
+  pluralDisplayName: "Materialized Views",
+  description: "A materialized view maintained by the Kotodama pipeline for fast ontology query resolution.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    viewName: str(),
+    refreshIntervalSeconds: int(),
+    lastRefreshedAt: ts(),
+    rowEstimate: int(),
+    isStale: bool(),
+    sourceObjectTypes: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkWorkerExecutesAudit = defineLink({
+  apiName: "workerExecutesAudit",
   one: {
     object: objKotodamaWorker,
     metadata: {
-      apiName: "auditedModels",
-      displayName: "auditedModels",
-      pluralDisplayName: "auditedModels",
+      apiName: "executedAudits",
+      displayName: "executedAudits",
+      pluralDisplayName: "executedAudits",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSqlMeshAuditModel,
     metadata: {
-      apiName: "responsibleWorker",
-      displayName: "responsibleWorker",
-      pluralDisplayName: "responsibleWorker",
+      apiName: "executingWorkers",
+      displayName: "executingWorkers",
+      pluralDisplayName: "executingWorkers",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAuditDependsOnView = defineLink({
-  apiName: "auditDependsOnView",
+export const linkMigrationTriggersAudit = defineLink({
+  apiName: "migrationTriggersAudit",
   one: {
-    object: objSqlMeshAuditModel,
+    object: objAlembicMigration,
     metadata: {
-      apiName: "sourceViews",
-      displayName: "sourceViews",
-      pluralDisplayName: "sourceViews",
+      apiName: "triggeredAudits",
+      displayName: "triggeredAudits",
+      pluralDisplayName: "triggeredAudits",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMaterializedView,
+    object: objSqlMeshAuditModel,
     metadata: {
-      apiName: "auditedView",
-      displayName: "auditedView",
-      pluralDisplayName: "auditedView",
+      apiName: "triggeringMigrations",
+      displayName: "triggeringMigrations",
+      pluralDisplayName: "triggeringMigrations",
       visibility: "NORMAL",
     },
   },
@@ -284,110 +348,118 @@ export const linkSformGovernsWorker = defineLink({
   toMany: {
     object: objKotodamaWorker,
     metadata: {
-      apiName: "governingForm",
-      displayName: "governingForm",
-      pluralDisplayName: "governingForm",
+      apiName: "governingSform",
+      displayName: "governingSform",
+      pluralDisplayName: "governingSform",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkMigrationAffectsView = defineLink({
-  apiName: "migrationAffectsView",
+export const linkMigrationNoteCoversMigration = defineLink({
+  apiName: "migrationNoteCoversMigration",
   one: {
+    object: objPymagatamaMigrationNote,
+    metadata: {
+      apiName: "coveredMigrations",
+      displayName: "coveredMigrations",
+      pluralDisplayName: "coveredMigrations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objAlembicMigration,
     metadata: {
-      apiName: "affectedViews",
-      displayName: "affectedViews",
-      pluralDisplayName: "affectedViews",
+      apiName: "coveringNotes",
+      displayName: "coveringNotes",
+      pluralDisplayName: "coveringNotes",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkWorkerRefreshesView = defineLink({
+  apiName: "workerRefreshesView",
+  one: {
+    object: objKotodamaWorker,
+    metadata: {
+      apiName: "refreshedViews",
+      displayName: "refreshedViews",
+      pluralDisplayName: "refreshedViews",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objMaterializedView,
     metadata: {
-      apiName: "causingMigration",
-      displayName: "causingMigration",
-      pluralDisplayName: "causingMigration",
+      apiName: "refreshingWorkers",
+      displayName: "refreshingWorkers",
+      pluralDisplayName: "refreshingWorkers",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkNoteDocumentsMigration = defineLink({
-  apiName: "noteDocumentsMigration",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kotodamaPyOpsToRepositoryAnchor",
   one: {
-    object: objPymagatamaMigrationNote,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "documentedMigrations",
-      displayName: "documentedMigrations",
-      pluralDisplayName: "documentedMigrations",
+      apiName: "kotodamaPyOpsGovernedRecords",
+      displayName: "kotodamaPyOpsGovernedRecords",
+      pluralDisplayName: "kotodamaPyOpsGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAlembicMigration,
+    object: objKotodamaWorker,
     metadata: {
-      apiName: "referencedByNote",
-      displayName: "referencedByNote",
-      pluralDisplayName: "referencedByNote",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionPromoteWorkerToActive = defineCreateObjectAction({
-  objectType: objKotodamaWorker,
-  apiName: "promote-worker-to-active",
-  displayName: "Promote Worker to Active",
-  description: "Sets a KotodamaWorker's status to 'active' and marks it as healthy, enabling it to process pipeline tasks.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    workerName: reqStr(),
-    entrypoint: reqStr(),
-    status: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkToCanonicalParent = defineLink({
+  apiName: "kotodamaPyOpsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kotodamaPyOpsDomainItems",
+      displayName: "kotodamaPyOpsDomainItems",
+      pluralDisplayName: "kotodamaPyOpsDomainItems",
+      visibility: "NORMAL",
+    },
   },
-});
-
-export const actionRunSqlmeshAudit = defineCreateObjectAction({
-  objectType: objSqlMeshAuditModel,
-  apiName: "run-sqlmesh-audit",
-  displayName: "Run SQLMesh Audit",
-  description: "Triggers execution of a SQLMesh audit model and updates the passRate and lastRunTimestamp properties.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    auditName: reqStr(),
-    domainCategory: reqStr(),
-    sqlFilePath: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+  toMany: {
+    object: objKotodamaWorker,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
   },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionDeactivateSform = defineCreateObjectAction({
   objectType: objKotobaSform,
   apiName: "deactivate-sform",
   displayName: "Deactivate S-Form",
-  description: "Sets isActive to false on a KotobaSForm, halting governance enforcement for associated workers.",
+  description: "Deactivate a Kotoba S-form, setting isActive to false and recording the deactivation timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     formName: reqStr(),
-    viewEdnPath: reqStr(),
-    invariantCount: reqInt(),
+    isActive: reqBool(),
+    activatedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -396,17 +468,17 @@ export const actionDeactivateSform = defineCreateObjectAction({
   },
 });
 
-export const actionRollbackAlembicMigration = defineCreateObjectAction({
-  objectType: objAlembicMigration,
-  apiName: "rollback-alembic-migration",
-  displayName: "Rollback Alembic Migration",
-  description: "Marks an AlembicMigration as rolled back and reverts the schema version, only if isReversible is true.",
+export const actionPromoteWorkerToActive = defineCreateObjectAction({
+  objectType: objKotodamaWorker,
+  apiName: "promote-worker-to-active",
+  displayName: "Promote Worker to Active",
+  description: "Promote a Kotodama worker from PENDING or DEACTIVATED status to ACTIVE, enabling audit execution.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    revisionId: reqStr(),
-    migrationMessage: reqStr(),
-    appliedTimestamp: reqTs(),
+    workerName: reqStr(),
+    status: reqStr(),
+    lastHeartbeat: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,13 +491,13 @@ export const actionRefreshMaterializedView = defineCreateObjectAction({
   objectType: objMaterializedView,
   apiName: "refresh-materialized-view",
   displayName: "Refresh Materialized View",
-  description: "Forces a refresh of the MaterializedView and updates the lastRefreshed timestamp.",
+  description: "Trigger a refresh of the materialized view, updating lastRefreshedAt and resetting isStale.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     viewName: reqStr(),
-    sourceModel: reqStr(),
     refreshIntervalSeconds: reqInt(),
+    lastRefreshedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -438,13 +510,51 @@ export const actionResolveMigrationNote = defineCreateObjectAction({
   objectType: objPymagatamaMigrationNote,
   apiName: "resolve-migration-note",
   displayName: "Resolve Migration Note",
-  description: "Sets isResolved to true on a PymagatamaMigrationNote, closing out the documented issue.",
+  description: "Mark a Pymagatama migration note as resolved, recording the resolution timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     noteTitle: reqStr(),
-    contentBody: reqStr(),
-    severity: reqStr(),
+    sourceSystem: reqStr(),
+    targetSystem: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRollbackAlembicMigration = defineCreateObjectAction({
+  objectType: objAlembicMigration,
+  apiName: "rollback-alembic-migration",
+  displayName: "Rollback Alembic Migration",
+  description: "Roll back an applied Alembic migration, reverting schema changes if the migration is reversible.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    revisionId: reqStr(),
+    migrationName: reqStr(),
+    appliedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRunSqlmeshAudit = defineCreateObjectAction({
+  objectType: objSqlMeshAuditModel,
+  apiName: "run-sqlmesh-audit",
+  displayName: "Run SQLMesh Audit",
+  description: "Execute a SQLMesh audit model, updating passRate and lastRunAt with current results.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    auditName: reqStr(),
+    sqlPath: reqStr(),
+    lastRunAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

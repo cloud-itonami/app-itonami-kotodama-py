@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KotodamaWorker } from './KotodamaWorker.js';
-import type { MaterializedView } from './MaterializedView.js';
+import type { AlembicMigration } from './AlembicMigration.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,21 +19,25 @@ import type {
 export namespace SqlMeshAuditModel {
   export type PropertyKeys =
     | 'auditName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'domainCategory'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastRunTimestamp'
+    | 'isBlocking'
+    | 'lastRunAt'
+    | 'ontologyVerificationState'
     | 'passRate'
-    | 'sqlFilePath'
+    | 'repositoryAnchorId'
+    | 'sqlPath'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly responsibleWorker: $SingleLinkAccessor<KotodamaWorker>;
-    readonly sourceViews: MaterializedView.ObjectSet;
+    readonly executingWorkers: $SingleLinkAccessor<KotodamaWorker>;
+    readonly triggeringMigrations: $SingleLinkAccessor<AlembicMigration>;
   }
 
   export interface Props {
@@ -43,6 +47,12 @@ export namespace SqlMeshAuditModel {
      *   display name: 'AuditName'
      */
     readonly auditName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,9 +92,21 @@ export namespace SqlMeshAuditModel {
     /**
      *   property status: active
      *
-     *   display name: 'LastRunTimestamp'
+     *   display name: 'IsBlocking'
      */
-    readonly lastRunTimestamp: $PropType['timestamp'] | undefined;
+    readonly isBlocking: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastRunAt'
+     */
+    readonly lastRunAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +116,15 @@ export namespace SqlMeshAuditModel {
     /**
      *   property status: active
      *
-     *   display name: 'SqlFilePath'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sqlFilePath: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SqlPath'
+     */
+    readonly sqlPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface SqlMeshAuditModel extends $ObjectTypeDefinition {
     strictProps: SqlMeshAuditModel.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SqlMeshAuditModel';
-    description: 'A SQLMesh audit model used to validate data quality across domains such as fiscal, telecom, and logistics.';
+    description: 'A SQLMesh audit model definition used to validate data quality across the Kotodama pipeline.';
     displayName: 'SQLMesh Audit Model';
     icon: {
       type: 'blueprint';
@@ -148,14 +176,14 @@ export interface SqlMeshAuditModel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      responsibleWorker: $ObjectMetadata.Link<KotodamaWorker, false>;
-      sourceViews: $ObjectMetadata.Link<MaterializedView, true>;
+      executingWorkers: $ObjectMetadata.Link<KotodamaWorker, false>;
+      triggeringMigrations: $ObjectMetadata.Link<AlembicMigration, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,6 +195,12 @@ export interface SqlMeshAuditModel extends $ObjectTypeDefinition {
        *   display name: 'AuditName'
        */
       auditName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,9 +240,21 @@ export interface SqlMeshAuditModel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastRunTimestamp'
+       *   display name: 'IsBlocking'
        */
-      lastRunTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastRunAt'
+       */
+      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +264,15 @@ export interface SqlMeshAuditModel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SqlFilePath'
+       *   display name: 'RepositoryAnchorId'
        */
-      sqlFilePath: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SqlPath'
+       */
+      sqlPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

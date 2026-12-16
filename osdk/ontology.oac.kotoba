@@ -6,66 +6,74 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kotodama-py")
   (:iri-base "https://itonami.cloud/ns/kotodama-py-ops#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kotodama-py-ops/KotodamaWorker
     (:extends [:kotoba/Resource])
-    (:implements [:kotodama-py-ops/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kotodama-py-ops/entityId)
-    (:required [:kotodama-py-ops/entityId :kotodama-py-ops/workerName :kotodama-py-ops/entrypoint :kotodama-py-ops/status :kotodama-py-ops/lastHeartbeat :kotodama-py-ops/isHealthy])
-    (:invariant "A KotodamaWorker with isHealthy=false must not have status='active'; health and status are co-dependent.")
-    (:meaning "governance"))
-
-  (class :kotodama-py-ops/SqlMeshAuditModel
-    (:extends [:kotoba/Resource])
-    (:implements [:kotodama-py-ops/DomainGovernedArtifact])
-    (:primary-key :kotodama-py-ops/entityId)
-    (:required [:kotodama-py-ops/entityId :kotodama-py-ops/auditName :kotodama-py-ops/domainCategory :kotodama-py-ops/sqlFilePath :kotodama-py-ops/lastRunTimestamp :kotodama-py-ops/passRate])
-    (:invariant "A SqlMeshAuditModel's lastRunTimestamp must not exceed 24 hours from current time without triggering a staleness alert.")
-    (:meaning "data-quality"))
-
-  (class :kotodama-py-ops/KotobaSform
-    (:extends [:kotoba/Resource])
-    (:implements [:kotodama-py-ops/DomainGovernedArtifact])
-    (:primary-key :kotodama-py-ops/entityId)
-    (:required [:kotodama-py-ops/entityId :kotodama-py-ops/formName :kotodama-py-ops/viewEdnPath :kotodama-py-ops/invariantCount :kotodama-py-ops/isActive :kotodama-py-ops/createdTimestamp])
-    (:invariant "A KotobaSForm with isActive=false must have zero governedWorkers with status='active'.")
-    (:meaning "governance"))
+    (:required [:kotodama-py-ops/entityId :kotodama-py-ops/workerName :kotodama-py-ops/status :kotodama-py-ops/lastHeartbeat :kotodama-py-ops/cpuUtilization])
+    (:invariant "KotodamaWorker.status == 'ACTIVE' implies KotodamaWorker.egressPermitted == true")
+    (:meaning "Enforces that a KotodamaWorker cannot execute audits while in DEACTIVATED status."))
 
   (class :kotodama-py-ops/AlembicMigration
     (:extends [:kotoba/Resource])
-    (:implements [:kotodama-py-ops/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kotodama-py-ops/entityId)
-    (:required [:kotodama-py-ops/entityId :kotodama-py-ops/revisionId :kotodama-py-ops/migrationMessage :kotodama-py-ops/appliedTimestamp :kotodama-py-ops/isReversible :kotodama-py-ops/schemaVersion])
-    (:invariant "An AlembicMigration marked isReversible=false must not be rolled back; rollback attempts are rejected.")
-    (:meaning "schema-integrity"))
+    (:required [:kotodama-py-ops/entityId :kotodama-py-ops/revisionId :kotodama-py-ops/migrationName :kotodama-py-ops/appliedAt :kotodama-py-ops/isReversible :kotodama-py-ops/schemaVersion])
+    (:invariant "AlembicMigration.isReversible == true is required before rollback-alembic-migration action executes")
+    (:meaning "Ensures that only reversible Alembic migrations can be rolled back."))
 
-  (class :kotodama-py-ops/MaterializedView
+  (class :kotodama-py-ops/SqlMeshAuditModel
     (:extends [:kotoba/Resource])
-    (:implements [:kotodama-py-ops/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kotodama-py-ops/entityId)
-    (:required [:kotodama-py-ops/entityId :kotodama-py-ops/viewName :kotodama-py-ops/sourceModel :kotodama-py-ops/refreshIntervalSeconds :kotodama-py-ops/lastRefreshed :kotodama-py-ops/rowEstimate])
-    (:invariant "A MaterializedView's elapsed time since lastRefreshed must not exceed refreshIntervalSeconds * 2 without escalation.")
-    (:meaning "operational"))
+    (:required [:kotodama-py-ops/entityId :kotodama-py-ops/auditName :kotodama-py-ops/sqlPath :kotodama-py-ops/lastRunAt :kotodama-py-ops/passRate :kotodama-py-ops/isBlocking :kotodama-py-ops/domainCategory])
+    (:invariant "KotobaSform.isActive == true requires KotobaSform.validationDigest to match the current ontology digest")
+    (:meaning "Guards S-form activation behind validation digest verification."))
+
+  (class :kotodama-py-ops/KotobaSform
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kotodama-py-ops/entityId)
+    (:required [:kotodama-py-ops/entityId :kotodama-py-ops/formName :kotodama-py-ops/isActive :kotodama-py-ops/activatedAt :kotodama-py-ops/deactivatedAt :kotodama-py-ops/invariantCount])
+    (:invariant "SqlMeshAuditModel.isBlocking == true AND SqlMeshAuditModel.passRate < 1.0 blocks AlembicMigration execution")
+    (:meaning "Prevents downstream deployments when a blocking audit fails."))
 
   (class :kotodama-py-ops/PymagatamaMigrationNote
     (:extends [:kotoba/Resource])
-    (:implements [:kotodama-py-ops/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kotodama-py-ops/entityId)
-    (:required [:kotodama-py-ops/entityId :kotodama-py-ops/noteTitle :kotodama-py-ops/contentBody :kotodama-py-ops/severity :kotodama-py-ops/isResolved :kotodama-py-ops/updatedTimestamp])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A documentation artifact capturing migration decisions, known issues, and operational notes for the Pymagatama transition."))
+    (:required [:kotodama-py-ops/entityId :kotodama-py-ops/noteTitle :kotodama-py-ops/sourceSystem :kotodama-py-ops/targetSystem :kotodama-py-ops/resolvedAt :kotodama-py-ops/isResolved :kotodama-py-ops/severity])
+    (:invariant "MaterializedView.isStale == false requires (now - MaterializedView.lastRefreshedAt) < MaterializedView.refreshIntervalSeconds")
+    (:meaning "Ensures materialized views are refreshed within their configured interval."))
 
-  (relation :kotodama-py-ops/workerAuditsModel
+  (class :kotodama-py-ops/MaterializedView
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kotodama-py-ops/entityId)
+    (:required [:kotodama-py-ops/entityId :kotodama-py-ops/viewName :kotodama-py-ops/refreshIntervalSeconds :kotodama-py-ops/lastRefreshedAt :kotodama-py-ops/rowEstimate :kotodama-py-ops/isStale :kotodama-py-ops/sourceObjectTypes])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A materialized view maintained by the Kotodama pipeline for fast ontology query resolution."))
+
+  (relation :kotodama-py-ops/workerExecutesAudit
     (:from :kotodama-py-ops/KotodamaWorker)
     (:to :kotodama-py-ops/SqlMeshAuditModel)
     (:foreign-key :kotodama-py-ops/entityId))
 
-  (relation :kotodama-py-ops/auditDependsOnView
-    (:from :kotodama-py-ops/SqlMeshAuditModel)
-    (:to :kotodama-py-ops/MaterializedView)
+  (relation :kotodama-py-ops/migrationTriggersAudit
+    (:from :kotodama-py-ops/AlembicMigration)
+    (:to :kotodama-py-ops/SqlMeshAuditModel)
     (:foreign-key :kotodama-py-ops/entityId))
 
   (relation :kotodama-py-ops/sformGovernsWorker
@@ -73,50 +81,62 @@
     (:to :kotodama-py-ops/KotodamaWorker)
     (:foreign-key :kotodama-py-ops/entityId))
 
-  (relation :kotodama-py-ops/migrationAffectsView
-    (:from :kotodama-py-ops/AlembicMigration)
-    (:to :kotodama-py-ops/MaterializedView)
-    (:foreign-key :kotodama-py-ops/entityId))
-
-  (relation :kotodama-py-ops/noteDocumentsMigration
+  (relation :kotodama-py-ops/migrationNoteCoversMigration
     (:from :kotodama-py-ops/PymagatamaMigrationNote)
     (:to :kotodama-py-ops/AlembicMigration)
     (:foreign-key :kotodama-py-ops/entityId))
 
-  (action :kotodama-py-ops/promote-worker-to-active
-    (:target :kotodama-py-ops/KotodamaWorker)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Sets a KotodamaWorker's status to 'active' and marks it as healthy, enabling it to process pipeline tasks."))
+  (relation :kotodama-py-ops/workerRefreshesView
+    (:from :kotodama-py-ops/KotodamaWorker)
+    (:to :kotodama-py-ops/MaterializedView)
+    (:foreign-key :kotodama-py-ops/entityId))
 
-  (action :kotodama-py-ops/run-sqlmesh-audit
-    (:target :kotodama-py-ops/SqlMeshAuditModel)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Triggers execution of a SQLMesh audit model and updates the passRate and lastRunTimestamp properties."))
+  (cross-relation :kotodama-py-ops/kotodamaPyOpsToRepositoryAnchor
+    (:from :kotodama-py-ops/KotodamaWorker)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kotodama-py-ops/repositoryAnchorId))
+
+  (cross-relation :kotodama-py-ops/kotodamaPyOpsToCanonicalParent
+    (:from :kotodama-py-ops/KotodamaWorker)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kotodama-py-ops/canonicalTargetId))
 
   (action :kotodama-py-ops/deactivate-sform
     (:target :kotodama-py-ops/KotobaSform)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets isActive to false on a KotobaSForm, halting governance enforcement for associated workers."))
+    (:meaning "Deactivate a Kotoba S-form, setting isActive to false and recording the deactivation timestamp."))
 
-  (action :kotodama-py-ops/rollback-alembic-migration
-    (:target :kotodama-py-ops/AlembicMigration)
+  (action :kotodama-py-ops/promote-worker-to-active
+    (:target :kotodama-py-ops/KotodamaWorker)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks an AlembicMigration as rolled back and reverts the schema version, only if isReversible is true."))
+    (:meaning "Promote a Kotodama worker from PENDING or DEACTIVATED status to ACTIVE, enabling audit execution."))
 
   (action :kotodama-py-ops/refresh-materialized-view
     (:target :kotodama-py-ops/MaterializedView)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Forces a refresh of the MaterializedView and updates the lastRefreshed timestamp."))
+    (:meaning "Trigger a refresh of the materialized view, updating lastRefreshedAt and resetting isStale."))
 
   (action :kotodama-py-ops/resolve-migration-note
     (:target :kotodama-py-ops/PymagatamaMigrationNote)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets isResolved to true on a PymagatamaMigrationNote, closing out the documented issue."))
+    (:meaning "Mark a Pymagatama migration note as resolved, recording the resolution timestamp."))
+
+  (action :kotodama-py-ops/rollback-alembic-migration
+    (:target :kotodama-py-ops/AlembicMigration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Roll back an applied Alembic migration, reverting schema changes if the migration is reversible."))
+
+  (action :kotodama-py-ops/run-sqlmesh-audit
+    (:target :kotodama-py-ops/SqlMeshAuditModel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute a SQLMesh audit model, updating passRate and lastRunAt with current results."))
 
 )

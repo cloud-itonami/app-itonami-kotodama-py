@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace rollbackAlembicMigration {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    appliedTimestamp: {
-      displayName: 'AppliedTimestamp';
+    appliedAt: {
+      displayName: 'AppliedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,10 +59,22 @@ export namespace rollbackAlembicMigration {
       nullable: true;
       type: 'boolean';
     };
-    migrationMessage: {
-      displayName: 'MigrationMessage';
+    migrationName: {
+      displayName: 'MigrationName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     revisionId: {
@@ -86,10 +104,12 @@ export namespace rollbackAlembicMigration {
   };
 
   /**
-   * Marks an AlembicMigration as rolled back and reverts the schema version, only if isReversible is true.
+   * Roll back an applied Alembic migration, reverting schema changes if the migration is reversible.
    */
   export interface Params {
-    readonly appliedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly appliedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,7 +123,11 @@ export namespace rollbackAlembicMigration {
 
     readonly isReversible?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly migrationMessage: ActionParam.PrimitiveType<'string'>;
+    readonly migrationName: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly revisionId: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace rollbackAlembicMigration {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks an AlembicMigration as rolled back and reverts the schema version, only if isReversible is true.
+     * Roll back an applied Alembic migration, reverting schema changes if the migration is reversible.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: rollbackAlembicMigration.Params,
@@ -132,20 +156,23 @@ export namespace rollbackAlembicMigration {
 }
 
 /**
- * Marks an AlembicMigration as rolled back and reverts the schema version, only if isReversible is true.
+ * Roll back an applied Alembic migration, reverting schema changes if the migration is reversible.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} appliedTimestamp
+ * @param {ActionParam.PrimitiveType<"timestamp">} appliedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isReversible]
- * @param {ActionParam.PrimitiveType<"string">} migrationMessage
+ * @param {ActionParam.PrimitiveType<"string">} migrationName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} revisionId
  * @param {ActionParam.PrimitiveType<"integer">} [schemaVersion]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -154,7 +181,7 @@ export namespace rollbackAlembicMigration {
 export interface rollbackAlembicMigration extends ActionDefinition<rollbackAlembicMigration.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'rollbackAlembicMigration';
-    description: 'Marks an AlembicMigration as rolled back and reverts the schema version, only if isReversible is true.';
+    description: 'Roll back an applied Alembic migration, reverting schema changes if the migration is reversible.';
     displayName: 'Rollback Alembic Migration';
     modifiedEntities: {
       AlembicMigration: {
